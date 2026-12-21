@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Stack" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/stack_bg</item>
+    </style>
+    <style name="Theme.Stack.Library">
+        <item name="android:windowBackground">@color/library_bg</item>
+    </style>
+    <style name="Theme.Stack.Tapes">
+        <item name="android:windowBackground">@color/tapes_bg</item>
+    </style>
+    <style name="Theme.Stack.Calendar">
+        <item name="android:windowBackground">@color/calendar_bg</item>
+    </style>
+    <style name="Theme.Stack.Situation">
+        <item name="android:windowBackground">@color/situation_bg</item>
+    </style>
+</resources>

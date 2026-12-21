@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="settings_calendar" android:enabled="true"
+        android:icon="@drawable/ic_shortcut_settings" android:shortcutShortLabel="@string/shortcut_settings">
+        <intent android:action="android.intent.action.VIEW"
+            android:targetPackage="com.homestack.app" android:targetClass="com.homestack.app.SettingsActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="updates_calendar" android:enabled="true"
+        android:icon="@drawable/ic_shortcut_update" android:shortcutShortLabel="@string/shortcut_updates">
+        <intent android:action="com.homestack.app.CHECK_UPDATES"
+            android:targetPackage="com.homestack.app" android:targetClass="com.homestack.app.SettingsActivity" />
+    </shortcut>
+</shortcuts>

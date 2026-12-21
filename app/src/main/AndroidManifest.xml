@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The stack's pages, over Tailscale. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Updates come from the dashboard, not a store: Android's installer asks before each one. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Downloads (a book, an attachment) go to Downloads; only Android 8 and 9 need asking for that. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
+    <!-- "Open Tailscale" on the can't-reach screen. -->
+    <queries>
+        <package android:name="com.tailscale.ipn" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_stack"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Stack">
+
+        <!-- One icon per app, each its own task (its own card in Recents), kept when you leave it
+             so music keeps playing and a book stays open. The page handles rotation and the
+             keyboard itself, so nothing reloads. -->
+        <activity
+            android:name=".LibraryActivity"
+            android:label="Library"
+            android:icon="@mipmap/ic_library"
+            android:theme="@style/Theme.Stack.Library"
+            android:taskAffinity="com.homestack.app.library"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts_library" />
+        </activity>
+
+        <activity
+            android:name=".TapesActivity"
+            android:label="Tapes"
+            android:icon="@mipmap/ic_tapes"
+            android:theme="@style/Theme.Stack.Tapes"
+            android:taskAffinity="com.homestack.app.tapes"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts_tapes" />
+        </activity>
+
+        <activity
+            android:name=".CalendarActivity"
+            android:label="Calendar"
+            android:icon="@mipmap/ic_calendar"
+            android:theme="@style/Theme.Stack.Calendar"
+            android:taskAffinity="com.homestack.app.calendar"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts_calendar" />
+        </activity>
+
+        <activity
+            android:name=".SituationActivity"
+            android:label="Situation"
+            android:icon="@mipmap/ic_situation"
+            android:theme="@style/Theme.Stack.Situation"
+            android:taskAffinity="com.homestack.app.situation"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts_situation" />
+        </activity>
+
+        <!-- The dashboard has no icon (the home screen does its job); settings opens it for deploys,
+             status and power. -->
+        <activity
+            android:name=".DashboardActivity"
+            android:label="Dashboard"
+            android:taskAffinity="com.homestack.app.dashboard"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
+            android:exported="false" />
+
+        <!-- Opened from any icon's long-press menu, so the launcher must be able to start it. -->
+        <activity
+            android:name=".SettingsActivity"
+            android:label="Stack settings"
+            android:taskAffinity="com.homestack.app.settings"
+            android:exported="true" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

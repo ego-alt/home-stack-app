@@ -1,0 +1,7 @@
+# The home stack lists this under Services → Phone apps (see the dashboard's docs/APPS.md).
+title = "Home stack"
+kind = "android"
+package = "com.homestack.app"
+description = "Library, Tapes, Calendar and Situation as phone apps, each with its own icon"
+icon = "icon.svg"
+accent = "#83a598"
