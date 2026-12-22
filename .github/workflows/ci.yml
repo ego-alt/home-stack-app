@@ -42,6 +42,15 @@ jobs:
           SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: ./gradlew --no-daemon assembleRelease
 
+      # Without the signing key the build is signed with a throwaway key: kept with the run as a test
+      # APK to install by hand. A phone must uninstall it before taking a signed release.
+      - name: Keep the test build
+        if: steps.key.outputs.signed != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-build
+          path: app/build/outputs/apk/release/app-release.apk
+
       # Unit tests, and every screen drawn on the JVM (Robolectric + Roborazzi), kept with the run.
       - name: Test and draw the screens
         run: ./gradlew --no-daemon recordRoborazziDebug
