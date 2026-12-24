@@ -1,8 +1,8 @@
 name: CI
 
-# Every push to main builds a signed APK and publishes it as a release (tag v<versionCode>, named
+# Every push to main builds an APK and publishes it as a release (tag v<versionCode>, named
 # after versionName, notes from the commits since the last one). The home stack's dashboard offers
-# the newest under Services → Phone apps, and the app offers it as an update.
+# the newest under Services → Phone apps, signed on the Pi, and the app offers it as an update.
 on:
   push:
     branches: [main]
@@ -24,32 +24,8 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Signing key
-        id: key
-        env:
-          KEYSTORE: ${{ secrets.SIGNING_KEYSTORE }}
-        run: |
-          if [ -z "$KEYSTORE" ]; then
-            echo "::warning::No SIGNING_KEYSTORE secret: building, but not releasing (see README)."
-            exit 0
-          fi
-          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.p12"
-          echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
-          echo "signed=true" >> "$GITHUB_OUTPUT"
-
       - name: Build
-        env:
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: ./gradlew --no-daemon assembleRelease
-
-      # Without the signing key the build is signed with a throwaway key: kept with the run as a test
-      # APK to install by hand. A phone must uninstall it before taking a signed release.
-      - name: Keep the test build
-        if: steps.key.outputs.signed != 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-build
-          path: app/build/outputs/apk/release/app-release.apk
 
       # Unit tests, and every screen drawn on the JVM (Robolectric + Roborazzi), kept with the run.
       - name: Test and draw the screens
@@ -64,7 +40,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Release
-        if: github.event_name == 'push' && steps.key.outputs.signed == 'true'
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

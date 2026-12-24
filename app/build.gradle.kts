@@ -11,10 +11,6 @@ val commitCount: Int = runCatching {
     providers.exec { commandLine("git", "rev-list", "--count", "HEAD") }.standardOutput.asText.get().trim().toInt()
 }.getOrDefault(1)
 
-// Releases are signed with the key in CI's secrets (the same one as Capture's; see README): phones
-// refuse an update signed with any other. Without it (a local build), release builds use the debug key.
-val signingKeystore: String? = System.getenv("SIGNING_KEYSTORE_FILE")
-
 android {
     namespace = "com.homestack.app"
     compileSdk = 35
@@ -27,20 +23,10 @@ android {
         versionName = "1.0.$commitCount"
     }
 
-    signingConfigs {
-        if (signingKeystore != null) {
-            create("release") {
-                storeFile = file(signingKeystore)
-                storePassword = System.getenv("SIGNING_PASSWORD")
-                keyAlias = "release"
-                keyPassword = System.getenv("SIGNING_PASSWORD")
-            }
-        }
-    }
-
     buildTypes {
         release {
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // A throwaway key: the Pi signs what phones install (the dashboard's scripts/sign-apks.sh).
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

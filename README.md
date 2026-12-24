@@ -13,10 +13,6 @@ own page in a web view, so a change to an app reaches the phone with its next de
 ## Build and release
 
 CI builds every push and pull request, draws the screens (`./gradlew recordRoborazziDebug`, kept
-with each run) and, on `main`, releases a signed APK tagged `v<commit count>`. Releases need the
-signing key in the repo's secrets, the same key as Capture's:
-
-```sh
-base64 -i ~/.android-signing/doc-scanner-release.p12 | gh secret set SIGNING_KEYSTORE -R ego-alt/home-stack-app
-gh secret set SIGNING_PASSWORD -R ego-alt/home-stack-app < ~/.android-signing/doc-scanner-release.password
-```
+with each run) and, on `main`, releases an APK tagged `v<commit count>`. The Pi signs it before the
+dashboard offers it, so there is no signing key here. Install from the dashboard: a copy from GitHub
+has a throwaway key and has to be uninstalled before a phone takes the signed one.
