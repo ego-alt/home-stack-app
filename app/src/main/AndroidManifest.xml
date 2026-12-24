@@ -10,9 +10,16 @@
     <!-- Downloads (a book, an attachment) go to Downloads; only Android 8 and 9 need asking for that. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 
-    <!-- "Open Tailscale" on the can't-reach screen. -->
+    <!-- Reading a book aloud carries on with the screen off. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <!-- The phone's voices, and "Open Tailscale" on the can't-reach screen. -->
     <queries>
         <package android:name="com.tailscale.ipn" />
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <application
@@ -105,6 +112,11 @@
             android:label="Stack settings"
             android:taskAffinity="com.homestack.app.settings"
             android:exported="true" />
+
+        <service
+            android:name=".SpeechService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

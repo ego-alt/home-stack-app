@@ -60,6 +60,7 @@ open class WebAppActivity(private val app: StackApp) : ComponentActivity() {
 
     private lateinit var root: FrameLayout
     private lateinit var web: WebView
+    private lateinit var speech: Speech
     private lateinit var offlineView: ComposeView
     private lateinit var address: String
     private val offline = mutableStateOf<Offline?>(null)
@@ -92,6 +93,7 @@ open class WebAppActivity(private val app: StackApp) : ComponentActivity() {
             webChromeClient = ChromeClient()
             setDownloadListener { url, userAgent, disposition, mimeType, _ -> download(url, userAgent, disposition, mimeType) }
         }
+        speech = Speech(this, web).apply { attach(address) }
         CookieManager.getInstance().setAcceptCookie(true)
         offlineView = ComposeView(this).apply {
             visibility = View.GONE
@@ -131,6 +133,7 @@ open class WebAppActivity(private val app: StackApp) : ComponentActivity() {
 
     override fun onDestroy() {
         handler.removeCallbacks(retry)
+        speech.close()
         web.destroy()
         super.onDestroy()
     }

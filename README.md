@@ -6,6 +6,7 @@ own page in a web view, so a change to an app reaches the phone with its next de
 
 - **Where it connects:** the stack's Tailscale address (settings can change it). Sign in once.
 - **No autofill bar:** Android's card, address and password suggestions are off for the stack's pages.
+- **Read aloud:** Library reads books with the phone's own voices, and carries on with the screen off.
 - **When the stack doesn't answer:** a screen says so, and the page is tried again every 30 seconds.
 - **Settings** (long-press any icon): the address, which icons are on the home screen, the dashboard
   (deploys, status, power), and updates, which come from the dashboard like Capture's.
