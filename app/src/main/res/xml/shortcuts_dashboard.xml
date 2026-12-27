@@ -1,19 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
-    <shortcut android:shortcutId="monitor" android:enabled="true"
-        android:icon="@drawable/ic_shortcut_monitor" android:shortcutShortLabel="@string/shortcut_monitor">
-        <intent android:action="android.intent.action.VIEW"
-            android:targetPackage="com.homestack.app" android:targetClass="com.homestack.app.DashboardActivity">
-            <extra android:name="path" android:value="/admin/monitor" />
-        </intent>
-    </shortcut>
-    <shortcut android:shortcutId="deploy" android:enabled="true"
-        android:icon="@drawable/ic_shortcut_deploy" android:shortcutShortLabel="@string/shortcut_deploy">
-        <intent android:action="android.intent.action.VIEW"
-            android:targetPackage="com.homestack.app" android:targetClass="com.homestack.app.DashboardActivity">
-            <extra android:name="path" android:value="/admin/deploy" />
-        </intent>
-    </shortcut>
     <shortcut android:shortcutId="settings_dashboard" android:enabled="true"
         android:icon="@drawable/ic_shortcut_settings" android:shortcutShortLabel="@string/shortcut_settings">
         <intent android:action="android.intent.action.VIEW"
