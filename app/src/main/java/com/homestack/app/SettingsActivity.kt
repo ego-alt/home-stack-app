@@ -1,6 +1,5 @@
 package com.homestack.app
 
-import android.content.ComponentName
 import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -102,14 +101,12 @@ class SettingsActivity : ComponentActivity() {
         }
     }
 
-    private fun component(app: StackApp) = ComponentName(this, "$packageName.${app.name}Activity")
-
     private fun isShown(app: StackApp): Boolean =
-        packageManager.getComponentEnabledSetting(component(app)) != PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+        packageManager.getComponentEnabledSetting(app.component(this)) != PackageManager.COMPONENT_ENABLED_STATE_DISABLED
 
     private fun show(app: StackApp, shown: Boolean) {
         val setting = if (shown) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-        packageManager.setComponentEnabledSetting(component(app), setting, PackageManager.DONT_KILL_APP)
+        packageManager.setComponentEnabledSetting(app.component(this), setting, PackageManager.DONT_KILL_APP)
         state = state.copy(shown = state.shown + (app to shown))
     }
 }

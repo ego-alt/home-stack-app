@@ -25,6 +25,14 @@ class StackTest {
         assertNull(Stack.page("https://pi.example.ts.net", ".example.com/"))
     }
 
+    @Test fun everyPageHasItsApp() {
+        assertEquals(StackApp.Tapes, Stack.owner("/music/"))
+        assertEquals(StackApp.Tapes, Stack.owner("/music"))
+        assertEquals(StackApp.Library, Stack.owner("/library/read/x"))
+        assertEquals(StackApp.Dashboard, Stack.owner("/admin/deploy"))
+        assertEquals(StackApp.Dashboard, Stack.owner("/login"))
+    }
+
     @Test fun addressesAreTidied() {
         assertEquals(stack, Stack.normalize(" pi.example.ts.net:8443/ "))
         assertEquals("http://192.168.8.194", Stack.normalize("http://192.168.8.194/"))

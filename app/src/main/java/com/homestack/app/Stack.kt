@@ -1,5 +1,6 @@
 package com.homestack.app
 
+import android.content.ComponentName
 import android.content.Context
 import java.net.URI
 import kotlin.math.roundToInt
@@ -10,7 +11,10 @@ enum class StackApp(val label: String, val path: String, val background: Int, va
     Calendar("Calendar", "/calendar/", 0xFF1D2021.toInt(), 0xFF8EC07C.toInt()),
     Library("Library", "/library/", 0xFF141210.toInt(), 0xFFD4B36A.toInt()),
     Situation("Situation", "/situation/", 0xFF1A1A1A.toInt(), 0xFFFFB020.toInt()),
-    Tapes("Tapes", "/music/", 0xFF282828.toInt(), 0xFFFE8019.toInt()),
+    Tapes("Tapes", "/music/", 0xFF282828.toInt(), 0xFFFE8019.toInt());
+
+    /** Its icon on the home screen, and what it opens. */
+    fun component(context: Context) = ComponentName(context, "${context.packageName}.${name}Activity")
 }
 
 /**
@@ -39,6 +43,10 @@ object Stack {
 
     /** The stack's page at `path`; null if that would lead anywhere else. */
     fun page(address: String, path: String): String? = (address.trimEnd('/') + path).takeIf { isStack(address, it) }
+
+    /** The app a page of the stack's belongs to; the dashboard, if none of the others. */
+    fun owner(path: String): StackApp =
+        StackApp.entries.firstOrNull { it != StackApp.Dashboard && "${path.trimEnd('/')}/".startsWith(it.path) } ?: StackApp.Dashboard
 
     /** Whether a link stays in the app: the stack's own scheme, host and port. Anything else opens in the browser. */
     fun isStack(address: String, url: String): Boolean {

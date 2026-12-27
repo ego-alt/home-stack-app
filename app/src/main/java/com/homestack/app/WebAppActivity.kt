@@ -202,10 +202,24 @@ open class WebAppActivity(private val app: StackApp) : ComponentActivity() {
         Toast.makeText(this, "Downloading $name", Toast.LENGTH_SHORT).show()
     }
 
+    /**
+     * A link to another of the stack's apps, opened in that app: as it was left (Tapes plays on), unless
+     * the link is to a page within it. False when it's this app's to open, or the other is turned off.
+     */
+    private fun switchTo(link: Uri): Boolean {
+        val path = link.encodedPath.orEmpty()
+        val owner = Stack.owner(path)
+        if (owner == app || owner == StackApp.Dashboard) return false
+        val intent = Intent().setComponent(owner.component(this))
+        val page = link.toString().substringAfter(link.encodedAuthority.orEmpty())
+        if (page.trimEnd('/') != owner.path.trimEnd('/')) intent.putExtra(EXTRA_PATH, page)
+        return runCatching { startActivity(intent) }.isSuccess
+    }
+
     private inner class PageClient : WebViewClient() {
-        /** The stack's own links stay here; anything else opens in its own app or the browser. */
+        /** The app's own links and the dashboard's (signing in) stay here; anything else opens in its own app or the browser. */
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-            if (Stack.isStack(address, request.url.toString())) return false
+            if (Stack.isStack(address, request.url.toString())) return request.isForMainFrame && switchTo(request.url)
             runCatching { startActivity(Intent(Intent.ACTION_VIEW, request.url)) }
             return true
         }

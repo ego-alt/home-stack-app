@@ -9,6 +9,7 @@ own page in a web view, so a change to an app reaches the phone with its next de
 - **Read aloud:** Library reads books with the phone's own voices, and carries on with the screen off.
 - **When the stack doesn't answer:** a screen says so, and the page is tried again every 30 seconds.
 - **Monitor and Deploy:** long-press the dashboard's icon to go straight to either.
+- **Links between apps** open the other app, as you left it.
 - **Settings** (long-press any icon): the address, which icons are on the home screen, and updates,
   which come from the dashboard like Capture's.
 
