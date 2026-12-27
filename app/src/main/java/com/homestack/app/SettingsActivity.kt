@@ -1,7 +1,6 @@
 package com.homestack.app
 
 import android.content.ComponentName
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -38,7 +37,7 @@ class SettingsActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         state = state.copy(
             address = Stack.address(this),
-            shown = StackApp.onHomeScreen.associateWith(::isShown),
+            shown = StackApp.entries.associateWith(::isShown),
             version = installedVersion(this).second,
         )
         setContent {
@@ -49,7 +48,6 @@ class SettingsActivity : ComponentActivity() {
                         onBack = ::finish,
                         onSaveAddress = ::saveAddress,
                         onShow = ::show,
-                        onOpenDashboard = { startActivity(Intent(this@SettingsActivity, DashboardActivity::class.java)) },
                         onCheck = ::checkForUpdate,
                         onInstall = ::downloadUpdate,
                     )

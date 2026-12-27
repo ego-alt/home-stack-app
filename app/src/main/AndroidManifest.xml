@@ -29,7 +29,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Stack">
 
-        <!-- One icon per app, each its own task (its own card in Recents), kept when you leave it
+        <!-- One icon per app and the dashboard, each its own task (its own card in Recents), kept when you leave it
              so music keeps playing and a book stays open. The page handles rotation and the
              keyboard itself, so nothing reloads. -->
         <activity
@@ -96,15 +96,20 @@
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts_situation" />
         </activity>
 
-        <!-- The dashboard has no icon (the home screen does its job); settings opens it for deploys,
-             status and power. -->
         <activity
             android:name=".DashboardActivity"
             android:label="Dashboard"
+            android:icon="@mipmap/ic_stack"
             android:taskAffinity="com.homestack.app.dashboard"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
-            android:exported="false" />
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts_dashboard" />
+        </activity>
 
         <!-- Opened from any icon's long-press menu, so the launcher must be able to start it. -->
         <activity

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Home stack</string>
+    <string name="shortcut_monitor">Monitor</string>
+    <string name="shortcut_deploy">Deploy</string>
     <string name="shortcut_settings">Stack settings</string>
     <string name="shortcut_updates">Check for updates</string>
     <string name="reading_aloud">Reading aloud</string>

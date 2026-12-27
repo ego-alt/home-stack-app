@@ -18,16 +18,16 @@ class ScreenshotsTest {
 
     private val settings = SettingsState(
         address = "https://pi.example.ts.net:8443", reach = Reach.Answering,
-        shown = StackApp.onHomeScreen.associateWith { true }, version = "1.0.1", update = UpdateState.UpToDate,
+        shown = StackApp.entries.associateWith { true }, version = "1.0.1", update = UpdateState.UpToDate,
     )
 
     @Test fun offline() = shot("offline") {
         OfflineScreen(StackApp.Library, Offline("16:52", "pi.example.ts.net:8443"), onRetry = {}, onOpenTailscale = {})
     }
 
-    @Test fun settings() = shot("settings") { SettingsScreen(settings, {}, {}, { _, _ -> }, {}, {}, {}) }
+    @Test fun settings() = shot("settings") { SettingsScreen(settings, {}, {}, { _, _ -> }, {}, {}) }
 
     @Test fun settingsWithAnUpdate() = shot("settings-update") {
-        SettingsScreen(settings.copy(update = UpdateState.Available(Release(2, "1.0.2", ""))), {}, {}, { _, _ -> }, {}, {}, {})
+        SettingsScreen(settings.copy(update = UpdateState.Available(Release(2, "1.0.2", ""))), {}, {}, { _, _ -> }, {}, {})
     }
 }

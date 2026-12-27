@@ -14,6 +14,17 @@ class StackTest {
         assertEquals("https://pi.example.ts.net:8443/", Stack.url("$stack/", StackApp.Dashboard))
     }
 
+    @Test fun theDashboardComesFirstThenTheAppsByName() {
+        val names = StackApp.entries.map { it.label }
+        assertEquals(listOf("Dashboard") + (names - "Dashboard").sorted(), names)
+    }
+
+    @Test fun onlyTheStacksPagesOpen() {
+        assertEquals("$stack/admin/monitor", Stack.page(stack, "/admin/monitor"))
+        assertNull(Stack.page(stack, "@example.com/"))
+        assertNull(Stack.page("https://pi.example.ts.net", ".example.com/"))
+    }
+
     @Test fun addressesAreTidied() {
         assertEquals(stack, Stack.normalize(" pi.example.ts.net:8443/ "))
         assertEquals("http://192.168.8.194", Stack.normalize("http://192.168.8.194/"))

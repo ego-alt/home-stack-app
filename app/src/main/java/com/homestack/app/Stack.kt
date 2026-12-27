@@ -4,18 +4,13 @@ import android.content.Context
 import java.net.URI
 import kotlin.math.roundToInt
 
-/** The stack's apps, each opened from its own icon: `path` is where the stack serves it. */
+/** The dashboard and the stack's apps, each opened from its own icon: `path` is where the stack serves it. */
 enum class StackApp(val label: String, val path: String, val background: Int, val accent: Int) {
-    Library("Library", "/library/", 0xFF141210.toInt(), 0xFFD4B36A.toInt()),
-    Tapes("Tapes", "/music/", 0xFF282828.toInt(), 0xFFFE8019.toInt()),
+    Dashboard("Dashboard", "/", 0xFF1D2021.toInt(), 0xFF83A598.toInt()),
     Calendar("Calendar", "/calendar/", 0xFF1D2021.toInt(), 0xFF8EC07C.toInt()),
+    Library("Library", "/library/", 0xFF141210.toInt(), 0xFFD4B36A.toInt()),
     Situation("Situation", "/situation/", 0xFF1A1A1A.toInt(), 0xFFFFB020.toInt()),
-    Dashboard("Dashboard", "/", 0xFF1D2021.toInt(), 0xFF83A598.toInt());
-
-    companion object {
-        /** The ones with an icon on the home screen. */
-        val onHomeScreen = listOf(Library, Tapes, Calendar, Situation)
-    }
+    Tapes("Tapes", "/music/", 0xFF282828.toInt(), 0xFFFE8019.toInt()),
 }
 
 /**
@@ -41,6 +36,9 @@ object Stack {
     }
 
     fun url(address: String, app: StackApp): String = address.trimEnd('/') + app.path
+
+    /** The stack's page at `path`; null if that would lead anywhere else. */
+    fun page(address: String, path: String): String? = (address.trimEnd('/') + path).takeIf { isStack(address, it) }
 
     /** Whether a link stays in the app: the stack's own scheme, host and port. Anything else opens in the browser. */
     fun isStack(address: String, url: String): Boolean {

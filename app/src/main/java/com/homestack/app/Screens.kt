@@ -129,14 +129,13 @@ data class SettingsState(
     val update: UpdateState,
 )
 
-/** Stack settings: where the stack is, which icons are on the home screen, the dashboard and updates. */
+/** Stack settings: where the stack is, which icons are on the home screen, and updates. */
 @Composable
 fun SettingsScreen(
     state: SettingsState,
     onBack: () -> Unit,
     onSaveAddress: (String) -> Unit,
     onShow: (StackApp, Boolean) -> Unit,
-    onOpenDashboard: () -> Unit,
     onCheck: () -> Unit,
     onInstall: () -> Unit,
 ) {
@@ -180,7 +179,7 @@ fun SettingsScreen(
 
         Heading("On your home screen")
         Section {
-            StackApp.onHomeScreen.forEachIndexed { i, app ->
+            StackApp.entries.forEachIndexed { i, app ->
                 if (i > 0) Divider()
                 Row(
                     Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 2.dp, bottom = 2.dp),
@@ -204,12 +203,8 @@ fun SettingsScreen(
         Text("Turning an app off takes its icon off the home screen.", color = Quiet, fontSize = 13.sp)
         Spacer(Modifier.height(8.dp))
 
-        Heading("More")
+        Heading("Updates")
         Section {
-            Item("Dashboard", "Deploys, status and power") {
-                OutlinedButton(onClick = onOpenDashboard) { Text("Open", color = Ink) }
-            }
-            Divider()
             val (detail, action) = when (val update = state.update) {
                 UpdateState.Checking -> "Checking for updates…" to null
                 UpdateState.UpToDate -> "Up to date" to ("Check now" to onCheck)

@@ -49,6 +49,9 @@ private const val PAGE_COLOR = """(() => {
   return seen.find((c) => c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') || (meta && meta.content) || '';
 })()"""
 
+/** The page to open, in an intent: its path on the stack. */
+const val EXTRA_PATH = "path"
+
 private const val RETRY_MS = 30_000L
 
 /**
@@ -123,8 +126,16 @@ open class WebAppActivity(private val app: StackApp) : ComponentActivity() {
                 if (web.canGoBack()) web.goBack() else moveTaskToBack(true)
             }
         })
-        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl(Stack.url(address, app))
+        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl(asked(intent) ?: Stack.url(address, app))
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        asked(intent)?.let { web.loadUrl(it) }
+    }
+
+    /** The page an intent asks for; from the app's own icon, none. */
+    private fun asked(intent: Intent): String? = intent.getStringExtra(EXTRA_PATH)?.let { Stack.page(address, it) }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)

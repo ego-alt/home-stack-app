@@ -2,6 +2,6 @@
 title = "Home stack"
 kind = "android"
 package = "com.homestack.app"
-description = "Library, Tapes, Calendar and Situation as phone apps, each with its own icon"
+description = "The dashboard, Calendar, Library, Situation and Tapes as phone apps, each with its own icon"
 icon = "icon.svg"
 accent = "#83a598"
