@@ -1,8 +1,10 @@
 package com.homestack.app
 
+import android.Manifest
 import android.app.ActivityManager
 import android.app.DownloadManager
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
@@ -28,6 +30,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
@@ -80,6 +83,8 @@ open class WebAppActivity(private val app: StackApp) : ComponentActivity() {
         chosen = null
     }
 
+    private val askToNotify = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -127,6 +132,14 @@ open class WebAppActivity(private val app: StackApp) : ComponentActivity() {
             }
         })
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl(asked(intent) ?: Stack.url(address, app))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) askToNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Alerts.schedule(this)
     }
 
     override fun onNewIntent(intent: Intent) {

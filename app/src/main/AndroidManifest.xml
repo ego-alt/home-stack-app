@@ -10,6 +10,9 @@
     <!-- Downloads (a book, an attachment) go to Downloads; only Android 8 and 9 need asking for that. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 
+    <!-- The stack's notifications (Situation's breaking news), collected from the dashboard. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!-- Reading a book aloud carries on with the screen off. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
