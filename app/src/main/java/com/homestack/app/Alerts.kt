@@ -93,8 +93,11 @@ object Alerts {
         ) return
         val manager = context.getSystemService<NotificationManager>() ?: return
         val app = opened(context, Stack.owner(alert.url.substringBefore('#').substringBefore('?')))
-        val channel = "alerts-${app.name.lowercase()}"
-        manager.createNotificationChannel(NotificationChannel(channel, app.label, NotificationManager.IMPORTANCE_HIGH))
+        val channel = "notices-${app.name.lowercase()}"
+        manager.notificationChannels.filter { it.id.startsWith("alerts-") }.forEach { manager.deleteNotificationChannel(it.id) }
+        manager.createNotificationChannel(
+            NotificationChannel(channel, app.label, NotificationManager.IMPORTANCE_HIGH).apply { setShowBadge(false) },
+        )
         val page = Intent().setComponent(app.component(context))
             .putExtra(EXTRA_PATH, alert.url)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
